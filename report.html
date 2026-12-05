@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Excavation Report: git-archaeologist</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+        body {
+            margin: 0;
+            background: #1c1710;
+            color: #e8dcc2;
+            font-family: Georgia, serif;
+        }
+
+        header {
+            padding: 48px 24px 24px;
+            text-align: center;
+            border-bottom: 2px solid #c9a227;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 2.2rem;
+            color: #c9a227;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            margin: 0;
+            color: #b9a98a;
+        }
+
+        main {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 24px;
+        }
+
+        section {
+            margin: 32px 0;
+        }
+
+        h2 {
+            color: #c9a227;
+            border-bottom: 1px solid #4a3f2a;
+            padding-bottom: 6px;
+        }
+
+        .cards {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        .card {
+            flex: 1 1 180px;
+            background: #2a2318;
+            border: 1px solid #4a3f2a;
+            border-radius: 8px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .card .num {
+            font-size: 1.6rem;
+            color: #c9a227;
+        }
+
+        .card .label {
+            color: #b9a98a;
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+
+        .panel {
+            background: #2a2318;
+            border: 1px solid #4a3f2a;
+            border-radius: 8px;
+            padding: 16px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        td {
+            padding: 6px 8px;
+            border-bottom: 1px solid #3a3122;
+            font-size: 0.9rem;
+            word-break: break-all;
+        }
+
+        td.count {
+            width: 60px;
+            text-align: right;
+            color: #c9a227;
+        }
+
+        td.bar {
+            width: 35%;
+        }
+
+        .bar-fill {
+            height: 10px;
+            background: #c9a227;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            color: #7d6f55;
+            padding: 24px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>Excavation Report</h1>
+        <p>Dig site: git-archaeologist</p>
+    </header>
+
+    <main>
+        <section>
+            <div class="cards">
+                <div class="card">
+                    <div class="num">3</div>
+                    <div class="label">Commits</div>
+                </div>
+                <div class="card">
+                    <div class="num">2</div>
+                    <div class="label">Contributors</div>
+                </div>
+                <div class="card">
+                    <div class="num">2026-12-05</div>
+                    <div class="label">First layer</div>
+                </div>
+                <div class="card">
+                    <div class="num">2026-12-05</div>
+                    <div class="label">Latest layer</div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Dig layers: growth over time</h2>
+            <div class="panel"><canvas id="growth" height="110"></canvas></div>
+        </section>
+
+        <section>
+            <h2>Activity: commits per day</h2>
+            <div class="panel"><canvas id="activity" height="90"></canvas></div>
+        </section>
+
+        <section>
+            <h2>Hot spots: most rewritten files</h2>
+            <div class="panel">
+                <table>
+                    
+                    <tr>
+                        <td>archaeologist/analyzer.py</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 100%"></div>
+                        </td>
+                        <td class="count">2</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>archaeologist/collector.py</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 100%"></div>
+                        </td>
+                        <td class="count">2</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>archaeologist/__init__.py</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 50%"></div>
+                        </td>
+                        <td class="count">1</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>archaeologist/cli.py</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 50%"></div>
+                        </td>
+                        <td class="count">1</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>archaeologist/report.py</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 50%"></div>
+                        </td>
+                        <td class="count">1</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>requirements.txt</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 50%"></div>
+                        </td>
+                        <td class="count">1</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>templates/report.html</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 50%"></div>
+                        </td>
+                        <td class="count">1</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>tests/.gitkeep</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 50%"></div>
+                        </td>
+                        <td class="count">1</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>.gitignore</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 50%"></div>
+                        </td>
+                        <td class="count">1</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>README.md</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 50%"></div>
+                        </td>
+                        <td class="count">1</td>
+                    </tr>
+                    
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>The excavation crew: top contributors</h2>
+            <div class="panel">
+                <table>
+                    
+                    <tr>
+                        <td>srinavishya</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 100%">
+                            </div>
+                        </td>
+                        <td class="count">2</td>
+                    </tr>
+                    
+                    <tr>
+                        <td>Srinavishya D</td>
+                        <td class="bar">
+                            <div class="bar-fill" style="width: 50%">
+                            </div>
+                        </td>
+                        <td class="count">1</td>
+                    </tr>
+                    
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <footer>Generated by Git Archaeologist</footer>
+
+    <script>
+        const timeline = [["2026-12-05", 320]];
+        const daily = {"2026-12-05": 3};
+        const tick = { color: "#b9a98a" };
+        const grid = { color: "#3a3122" };
+
+        new Chart(document.getElementById("growth"), {
+            type: "line",
+            data: {
+                labels: timeline.map(t => t[0]),
+                datasets: [{
+                    data: timeline.map(t => t[1]),
+                    borderColor: "#c9a227",
+                    backgroundColor: "rgba(201,162,39,0.2)",
+                    fill: true, pointRadius: 0, tension: 0.2
+                }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { ...tick, maxTicksLimit: 8 }, grid },
+                    y: { ticks: tick, grid, title: { display: true, text: "Net lines", color: "#b9a98a" } }
+                }
+            }
+        });
+
+        new Chart(document.getElementById("activity"), {
+            type: "bar",
+            data: {
+                labels: Object.keys(daily),
+                datasets: [{ data: Object.values(daily), backgroundColor: "#c9a227" }]
+            },
+            options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { ticks: { ...tick, maxTicksLimit: 8 }, grid },
+                    y: { ticks: tick, grid }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
