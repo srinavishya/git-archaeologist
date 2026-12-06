@@ -48,4 +48,8 @@ def growth_timeline(commits):
         total += net_per_day[date]
         timeline.append((date, total))
     return timeline
-    
+
+
+def graveyard(deleted, top=15):
+    """The most recently deleted files."""
+    return deleted[:top]

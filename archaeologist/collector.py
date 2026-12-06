@@ -39,4 +39,26 @@ def get_commits(repo_path):
             })
 
     return commits
-    
+
+
+def get_deleted_files(repo_path):
+    """Return every file that was deleted, newest first.
+
+    Each entry has: path, date, author, message.
+    """
+    cmd = [
+        "git", "-C", repo_path, "-c", "core.quotepath=false", "log",
+        "--diff-filter=D", "--name-only",
+        "--pretty=format:@@%H|%an|%ad|%s",
+        "--date=short",
+    ]
+    result = subprocess.run(cmd, capture_output=True, text=True, check=True)
+
+    deleted, current = [], None
+    for line in result.stdout.splitlines():
+        if line.startswith("@@"):
+            _, author, date, message = line[2:].split("|", 3)
+            current = {"author": author, "date": date, "message": message}
+        elif line.strip() and current is not None:
+            deleted.append({"path": line.strip(), **current})
+    return deleted
